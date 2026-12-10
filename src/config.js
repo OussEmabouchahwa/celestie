@@ -17,7 +17,7 @@ export const CONTACT = { email: '', phone: '' }; // TODO
 
 export const SOCIAL = {
   instagram: '', // TODO ex. 'https://www.instagram.com/…'
-  tiktok: '', // TODO
+  tiktok: 'https://www.tiktok.com/@cleste.profession',
   facebook: '', // TODO
 };
 
