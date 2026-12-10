@@ -99,7 +99,7 @@ This script has not been run against a real sheet: send a test order after deplo
 
 ## Deploy on GitHub Pages
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds under `/celestie/` and publishes to https://oussemabouchahwa.github.io/celestie/. Once, in the repository settings: Pages → Source → **GitHub Actions** (on a free account the repository must be public).
+Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds under `/celestie/`, pushes the result to the `gh-pages` branch and publishes it at https://oussemabouchahwa.github.io/celestie/. So editing a price in `products.json` on github.com updates the site in a few minutes. The repository must stay public on a free account.
 
 ## Deploy on Vercel
 
