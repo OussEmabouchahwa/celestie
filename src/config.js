@@ -6,7 +6,7 @@ export const href = (path) => (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, 
 export const SITE_URL = 'https://celeste-professional.vercel.app'; // TODO: nom de domaine définitif
 
 // Numéro WhatsApp au format international, chiffres seulement. Ex. : '21620123456'
-export const WHATSAPP_NUMBER = ''; // TODO
+export const WHATSAPP_NUMBER = '21653106229';
 
 // URL qui reçoit les commandes en POST (Google Apps Script, Make, Formspree…). Voir README.
 export const ORDER_ENDPOINT = ''; // TODO
