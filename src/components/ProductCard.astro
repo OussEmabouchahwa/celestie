@@ -14,6 +14,6 @@ const lineName = item.kind === 'pack' ? 'Pack' : item.line === 'visage' ? 'Visag
       <span class={`tag tag-${item.line}`}>{lineName}</span>
       <span class="muted"> {item.volume}</span>
     </p>
-    <p class="small"><strong>{!item.available ? t.soon : item.price != null ? money(item.price) : t.priceSoon}</strong></p>
+    <p class="small"><strong>{item.price == null ? (item.available ? t.priceSoon : t.soon) : item.available ? money(item.price) : `${money(item.price)} · ${t.soon}`}</strong></p>
   </a>
 </li>

@@ -1,6 +1,6 @@
 {
   "currency": "TND",
-  "note": "Source unique des produits et packs. price: null = « Prix bientôt disponible ». available: true = commandable. Rien qui ne soit écrit sur l'étiquette.",
+  "note": "Source unique des produits et packs. price: null = « Prix bientôt disponible ». available: true = commandable. Rien qui ne soit écrit sur l'étiquette. Prix du 2026-12-10, confirmés.",
   "products": [
     {
       "id": "shampoing-curly",
@@ -37,7 +37,7 @@
         "silicone"
       ],
       "image": "products/spray-curly.jpg",
-      "todo": "Vérifier le volume : 200 ml sur les flacons, 300 ml sur le visuel publicitaire.",
+      "todo": "Volume à confirmer : 200 ml dans la liste, 300 ml imprimé sur le flacon photographié.",
       "available": false
     },
     {
@@ -81,26 +81,26 @@
     },
     {
       "id": "creme-coiffante",
-      "name": "Crème Coiffante",
+      "name": "Crème Coiffante Homme",
       "name_en": "Styling Cream",
       "category": "cheveux",
-      "volume": null,
-      "price": null,
+      "volume": "150 ml",
+      "price": 22,
       "benefits": [
         "Tenue naturelle",
         "Anti-frisottis",
-        "Souplesse et brillance"
+        "Douceur et brillance"
       ],
       "image": "products/creme-coiffante.jpg",
-      "todo": "Confirmer le volume et les 3 bénéfices (étiquette peu lisible sur la photo).",
-      "available": false
+      "available": false,
+      "description": "Tenue naturelle, effet anti-frisottis, douceur et brillance."
     },
     {
       "id": "serum-lissant",
-      "name": "Sérum Lissant aux vitamine E",
+      "name": "Sérum Lissant à la vitamine E",
       "category": "cheveux",
-      "volume": null,
-      "price": null,
+      "volume": "60 ml",
+      "price": 22,
       "tagline": "Protège la fibre et ravive l'éclat",
       "benefits": [
         "Action lissante et nutritive",
@@ -116,15 +116,16 @@
       ],
       "hair_type": "Tous types de cheveux",
       "image": "products/serum-lissant.jpg",
-      "todo": "NE PAS afficher « 0% silicone » : la liste contient des silicones (cyclopentasiloxane, dimethiconol). Confirmer le volume. Photo à refaire sur fond clair.",
-      "available": false
+      "todo": "NE PAS afficher « 0% silicone » : la liste contient des silicones (cyclopentasiloxane, dimethiconol). Photo à refaire sur fond clair.",
+      "available": false,
+      "description": "Protection thermique et brillance. Sans rinçage, pour tous types de cheveux, femmes et hommes."
     },
     {
       "id": "gel-nettoyant-visage",
       "name": "Gel Nettoyant Visage",
       "category": "visage",
       "volume": "200 ml",
-      "price": null,
+      "price": 27,
       "tagline": "Purifiant, matifiant — peau mixte à grasse",
       "benefits": [
         "pH physiologique 5,5",
@@ -135,21 +136,24 @@
         "parabène"
       ],
       "image": "products/gel-nettoyant.jpg",
-      "available": false
+      "available": false,
+      "description": "Purifie et matifie la peau mixte à grasse. pH 5,5, à l'acide lactique, sans sulfate ni paraben."
     },
     {
       "id": "creme-hydratante-visage",
       "name": "Crème Hydratante Visage",
       "category": "visage",
       "volume": "50 ml",
-      "price": null,
-      "tagline": "Hydratant, nourrissant — soin quotidien du visage, peau mixte à grasse",
+      "price": 27,
+      "tagline": "Hydratant, nourrissant, peau mixte à grasse",
       "benefits": [
         "Enrichie en vitamines E & B3",
         "Riche en glycérine"
       ],
       "image": "products/creme-hydratante.jpg",
-      "available": false
+      "available": false,
+      "description": "Hydrate et nourrit la peau mixte à grasse, avec vitamines E et B3 et glycérine.",
+      "todo": "« Hypoallergénique » est sur l'étiquette mais retiré du site : à remettre seulement avec une preuve (analyse)."
     }
   ],
   "packs": [
@@ -160,7 +164,7 @@
         "gel-nettoyant-visage",
         "creme-hydratante-visage"
       ],
-      "price": null,
+      "price": 45,
       "pitch": "La routine visage en 2 gestes : nettoyer, puis hydrater.",
       "launch": "avant la fin décembre 2026",
       "image": "packs/pack-soin-visage.jpg",
@@ -168,19 +172,32 @@
     },
     {
       "id": "routine-boucles",
-      "name": "Routine Boucles",
+      "name": "Pack Boucles",
       "items": [
         "shampoing-curly",
         "spray-curly",
-        "creme-bouclante",
-        "creme-coiffante"
+        "creme-bouclante"
       ],
-      "price": null,
+      "price": 49,
       "pitch": "Laver, réactiver, définir : la routine complète pour des boucles définies, douces et brillantes.",
       "image": "packs/routine-boucles.jpg",
-      "todo": "Confirmer avec Nacer la composition exacte du pack et son nom.",
+      "todo": "Prix séparés des 3 produits à confirmer (total annoncé : 60 DT).",
       "available": false,
-      "launch": null
+      "launch": null,
+      "description": "Shampoing Curly 300 ml, Spray Curly 200 ml, Crème Bouclante 200 ml. Sans sulfate, paraben ni silicone."
+    },
+    {
+      "id": "duo-cheveux",
+      "name": "Duo Cheveux",
+      "items": [
+        "creme-coiffante",
+        "serum-lissant"
+      ],
+      "price": 39,
+      "pitch": "Crème coiffante + sérum lissant : coiffer, discipliner et faire briller.",
+      "launch": null,
+      "image": "packs/duo-cheveux.jpg",
+      "available": false
     }
   ]
 }

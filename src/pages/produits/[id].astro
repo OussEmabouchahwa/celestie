@@ -5,6 +5,7 @@ import BuyBox from '../../components/BuyBox.astro';
 import Notify from '../../components/Notify.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import t from '../../i18n/fr.js';
+import { money } from '../../lib/order.js';
 import { all, packs, find, asset } from '../../data/catalog.js';
 import stillLife from '../../assets/still-life.png';
 import ricin from '../../assets/ricin.png';
@@ -74,7 +75,7 @@ const jsonLd = {
             <div class="stack on-cream">
               <p class="price">{t.soon}</p>
               {item.launch && <p>Prévu {item.launch}.</p>}
-              {item.price == null && <p>{t.priceSoon}.</p>}
+              <p>{item.price == null ? `${t.priceSoon}.` : <strong>{money(item.price)}</strong>}</p>
               <Notify id={item.id} name={item.name} />
             </div>
           )}
