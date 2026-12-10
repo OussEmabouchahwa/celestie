@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import t from '../i18n/fr.js';
+import { all, asset } from '../data/catalog.js';
+import { href, WHATSAPP_NUMBER, ORDER_ENDPOINT, NOTIFY_ENDPOINT, DELIVERY } from '../config.js';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/celeste_logo_gold_transparent.png';
+
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const catalog = Object.fromEntries(await Promise.all(all.map(async (p) => [p.id, {
+  name: p.name, price: p.price, buyable: p.buyable, available: p.available,
+  img: (await getImage({ src: asset(p.image), width: 160, format: 'webp' })).src,
+}])));
+const shop = { catalog, wa: WHATSAPP_NUMBER, orderUrl: ORDER_ENDPOINT, notifyUrl: NOTIFY_ENDPOINT, fee: DELIVERY.feeTND };
+const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url.href} />
+    <link rel="icon" href={href('/icon-32.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={href('/icon-180.png')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#fbf6ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_TN" />
+    <meta property="og:site_name" content="Céleste Professional" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:image" content={new URL(href('/og.png'), Astro.site).href} />
+    <meta property="og:image:width" content="1640" />
+    <meta property="og:image:height" content="624" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={safeJson(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t.nav.skip}</a>
+    <header class="top">
+      <div class="wrap">
+        <a href={href('/')} aria-label="Céleste Professional, accueil"><Image src={logo} alt="" width={112} densities={[1, 2, 3]} loading="eager" /></a>
+        <nav aria-label={t.nav.menu}>
+          <a href={href('/boutique/')}>{t.nav.shop}</a>
+          <a class="wide" href={href('/produits/creme-bouclante/')}>{t.nav.curl}</a>
+          <a class="wide" href={href('/#questions')}>{t.nav.faq}</a>
+          <a href={href('/commande/')}>{t.nav.cart} <span class="count" data-count>0</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenu"><slot /></main>
+    <Footer />
+    <script is:inline type="application/json" id="shop-data" set:html={safeJson(shop)} />
+    <script>import '../lib/shop.js';</script>
+  </body>
+</html>

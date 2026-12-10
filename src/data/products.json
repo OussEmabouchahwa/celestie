@@ -1,0 +1,187 @@
+{
+  "currency": "TND",
+  "note": "Source unique des produits et packs. price: null = « Prix bientôt disponible ». available: true = commandable. Rien qui ne soit écrit sur l'étiquette.",
+  "products": [
+    {
+      "id": "shampoing-curly",
+      "name": "Shampoing Curly",
+      "category": "cheveux",
+      "volume": "300 ml",
+      "price": null,
+      "tagline": "Nettoie en douceur, hydrate & facilite le démêlage, redessine les boucles",
+      "name_ar": "شامبو للشعر المجعد",
+      "free_from": [
+        "sulfate",
+        "parabène",
+        "silicone"
+      ],
+      "image": "products/shampoing-curly.jpg",
+      "available": false
+    },
+    {
+      "id": "spray-curly",
+      "name": "Spray Curly",
+      "category": "cheveux",
+      "volume": "200 ml",
+      "price": null,
+      "tagline": "Soin sans rinçage qui réveille et sublime la forme naturelle des boucles",
+      "benefits": [
+        "Réactive les boucles",
+        "Hydrate & protège",
+        "Sans rinçage"
+      ],
+      "name_ar": "سبراي للشعر المجعد",
+      "free_from": [
+        "sulfate",
+        "parabène",
+        "silicone"
+      ],
+      "image": "products/spray-curly.jpg",
+      "todo": "Vérifier le volume : 200 ml sur les flacons, 300 ml sur le visuel publicitaire.",
+      "available": false
+    },
+    {
+      "id": "creme-bouclante",
+      "name": "Crème Bouclante à l'huile de ricin",
+      "category": "cheveux",
+      "volume": "200 ml",
+      "price": null,
+      "tagline": "Définit & maintient les boucles",
+      "benefits": [
+        "Définit les boucles",
+        "Tenue longue durée",
+        "Nourrit & protège",
+        "Réduit les frisottis"
+      ],
+      "key_ingredient": "Huile de ricin",
+      "name_ar": "كريم تمويج بزيت الخروع",
+      "free_from": [
+        "sulfate",
+        "parabène",
+        "silicone"
+      ],
+      "image": "products/creme-bouclante.jpg",
+      "available": true,
+      "description": "Définit et maintient les boucles, réduit les frisottis et les garde souples et rebondies toute la journée.",
+      "howTo": [
+        [
+          "Partir de cheveux propres et humides",
+          "Essorez sans frotter : les cheveux doivent rester bien humides."
+        ],
+        [
+          "Appliquer mèche par mèche",
+          "Une noisette de crème, des longueurs aux pointes, puis froissez les boucles vers la racine."
+        ],
+        [
+          "Laisser sécher sans toucher",
+          "À l'air libre ou au diffuseur. Une fois secs, secouez doucement les racines."
+        ]
+      ],
+      "todo": "Nacer : confirmer le mode d'emploi (3 étapes) et la quantité conseillée."
+    },
+    {
+      "id": "creme-coiffante",
+      "name": "Crème Coiffante",
+      "name_en": "Styling Cream",
+      "category": "cheveux",
+      "volume": null,
+      "price": null,
+      "benefits": [
+        "Tenue naturelle",
+        "Anti-frisottis",
+        "Souplesse et brillance"
+      ],
+      "image": "products/creme-coiffante.jpg",
+      "todo": "Confirmer le volume et les 3 bénéfices (étiquette peu lisible sur la photo).",
+      "available": false
+    },
+    {
+      "id": "serum-lissant",
+      "name": "Sérum Lissant aux vitamine E",
+      "category": "cheveux",
+      "volume": null,
+      "price": null,
+      "tagline": "Protège la fibre et ravive l'éclat",
+      "benefits": [
+        "Action lissante et nutritive",
+        "Hydratation intense",
+        "Brillance",
+        "Démêlage facilité",
+        "Protection thermique"
+      ],
+      "ingredients": [
+        "Cyclopentasiloxane",
+        "Dimethiconol",
+        "Tocopherol"
+      ],
+      "hair_type": "Tous types de cheveux",
+      "image": "products/serum-lissant.jpg",
+      "todo": "NE PAS afficher « 0% silicone » : la liste contient des silicones (cyclopentasiloxane, dimethiconol). Confirmer le volume. Photo à refaire sur fond clair.",
+      "available": false
+    },
+    {
+      "id": "gel-nettoyant-visage",
+      "name": "Gel Nettoyant Visage",
+      "category": "visage",
+      "volume": "200 ml",
+      "price": null,
+      "tagline": "Purifiant, matifiant — peau mixte à grasse",
+      "benefits": [
+        "pH physiologique 5,5",
+        "Acide lactique"
+      ],
+      "free_from": [
+        "sulfate",
+        "parabène"
+      ],
+      "image": "products/gel-nettoyant.jpg",
+      "available": false
+    },
+    {
+      "id": "creme-hydratante-visage",
+      "name": "Crème Hydratante Visage",
+      "category": "visage",
+      "volume": "50 ml",
+      "price": null,
+      "tagline": "Hydratant, nourrissant — soin quotidien du visage, peau mixte à grasse",
+      "benefits": [
+        "Enrichie en vitamines E & B3",
+        "Riche en glycérine",
+        "Formule hypoallergénique"
+      ],
+      "image": "products/creme-hydratante.jpg",
+      "available": false
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack-soin-visage",
+      "name": "Pack Soin Visage",
+      "items": [
+        "gel-nettoyant-visage",
+        "creme-hydratante-visage"
+      ],
+      "price": null,
+      "pitch": "La routine visage en 2 gestes : nettoyer, puis hydrater.",
+      "launch": "avant la fin décembre 2026",
+      "image": "packs/pack-soin-visage.jpg",
+      "available": false
+    },
+    {
+      "id": "routine-boucles",
+      "name": "Routine Boucles",
+      "items": [
+        "shampoing-curly",
+        "spray-curly",
+        "creme-bouclante",
+        "creme-coiffante"
+      ],
+      "price": null,
+      "pitch": "Laver, réactiver, définir : la routine complète pour des boucles définies, douces et brillantes.",
+      "image": "packs/routine-boucles.jpg",
+      "todo": "Confirmer avec Nacer la composition exacte du pack et son nom.",
+      "available": false,
+      "launch": null
+    }
+  ]
+}

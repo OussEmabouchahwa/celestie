@@ -1,0 +1,13 @@
+---
+// EMPLACEMENT AVIS CLIENTS : volontairement vide, rien n'est affiché.
+// N'ajouter ici que de vrais avis, avec l'accord de la personne : { quote, name, city }.
+const testimonials = [];
+---
+{testimonials.length > 0 && (
+  <section class="section wrap" aria-labelledby="avis">
+    <h2 id="avis">Vos avis</h2>
+    <div class="split split-top" style="margin-block-start:3rem">
+      {testimonials.map((a) => <blockquote><p class="lead">{a.quote}</p><footer class="small muted">{a.name}, {a.city}</footer></blockquote>)}
+    </div>
+  </section>
+)}

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import t from '../i18n/fr.js';
+import { asset } from '../data/catalog.js';
+import { money } from '../lib/order.js';
+const { item, as: Heading = 'h3' } = Astro.props;
+const lineName = item.kind === 'pack' ? 'Pack' : item.line === 'visage' ? 'Visage' : 'Cheveux';
+---
+<li data-category={item.category} data-line={item.line}>
+  <a class="card" href={item.url} data-tilt>
+    <figure><Image src={asset(item.image)} alt={`${item.name} Céleste`} widths={[240, 400, 640]} sizes="(min-width: 52rem) 30vw, 47vw" /></figure>
+    <Heading class="card-name">{item.name}</Heading>
+    <p class="small">
+      <span class={`tag tag-${item.line}`}>{lineName}</span>
+      <span class="muted"> {item.volume}</span>
+    </p>
+    <p class="small"><strong>{!item.available ? t.soon : item.price != null ? money(item.price) : t.priceSoon}</strong></p>
+  </a>
+</li>

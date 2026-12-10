@@ -1,0 +1,27 @@
+---
+import t from '../i18n/fr.js';
+import { money, orderMessage } from '../lib/order.js';
+import { href, DELIVERY } from '../config.js';
+const { item } = Astro.props;
+const message = orderMessage([{ name: item.name, qty: 1, price: item.price }], {}, DELIVERY.feeTND);
+---
+<div class="buy" data-buy={item.id}>
+  <p class="price">{item.price != null ? money(item.price) : t.priceSoon}</p>
+  <div class="qty">
+    <span id={`q-${item.id}`} class="small"><strong>{t.qty}</strong></span>
+    <span class="stepper" role="group" aria-labelledby={`q-${item.id}`}>
+      <button type="button" data-step="-1" aria-label={t.less}>−</button>
+      <output aria-live="polite">1</output>
+      <button type="button" data-step="1" aria-label={t.more}>+</button>
+    </span>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" data-wa-order>{t.wa}</button>
+    <a class="btn btn-ink" data-form-link href={href(`/commande/?produit=${item.id}&q=1`)}>{t.byForm}</a>
+    <button type="button" class="btn btn-soft" data-add disabled={!item.buyable}>{t.add}</button>
+  </div>
+  <p class="status" role="status"></p>
+  <p class="small"><strong>{t.cod}.</strong> {t.delivery}.</p>
+  <p class="small muted">{t.preview}</p>
+  <p class="bubble" data-preview>{message}</p>
+</div>

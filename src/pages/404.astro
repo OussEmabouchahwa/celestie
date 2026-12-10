@@ -1,0 +1,11 @@
+---
+import { href } from '../config.js';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page introuvable | Céleste Professional" description="Cette page n’existe pas." noindex>
+  <section class="wrap section stack">
+    <h1>Page introuvable</h1>
+    <p class="lead">L’adresse a peut-être changé. La boutique, elle, est toujours là.</p>
+    <a class="btn" href={href('/boutique/')}>Voir la boutique</a>
+  </section>
+</Base>

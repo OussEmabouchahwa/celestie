@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import t from '../i18n/fr.js';
+import { href, SOCIAL, CONTACT, WHATSAPP_NUMBER } from '../config.js';
+import logo from '../assets/celeste_logo_white_transparent.png';
+import photo from '../assets/still-life.png';
+const socials = [['Instagram', SOCIAL.instagram], ['TikTok', SOCIAL.tiktok], ['Facebook', SOCIAL.facebook]];
+---
+<footer class="foot">
+  <Image src={photo} alt="Flacon de Crème Bouclante Céleste sur une pierre beige, près d’une serviette et de graines de ricin" widths={[420]} sizes="(min-width: 52rem) 50vw, 100vw" />
+  <div class="foot-menu">
+    <Image src={logo} alt="Céleste Professional" width={220} densities={[1, 2]} />
+    <ul class="foot-nav">
+      <li><a href={href('/boutique/')}>{t.nav.shop}</a></li>
+      <li><a href={href('/produits/creme-bouclante/')}>{t.nav.curl}</a></li>
+      <li><a href={href('/produits/pack-soin-visage/')}>Pack Soin Visage</a></li>
+      <li><a href={href('/#questions')}>{t.nav.faq}</a></li>
+      <li><a href={href('/commande/')}>{t.nav.cart}</a></li>
+    </ul>
+    <div class="foot-cols small">
+      <ul aria-label="Contact">
+        {WHATSAPP_NUMBER && <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`}>WhatsApp</a></li>}
+        {CONTACT.phone && <li><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></li>}
+        {CONTACT.email && <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>}
+        {!WHATSAPP_NUMBER && !CONTACT.phone && !CONTACT.email && <li><span>Contact bientôt en ligne</span></li>}
+      </ul>
+      <ul aria-label="Réseaux sociaux">
+        {socials.map(([n, href]) => <li>{href ? <a href={href} rel="noopener" target="_blank">{n}</a> : <span>{n}, bientôt</span>}</li>)}
+      </ul>
+      <ul aria-label="Informations légales">
+        <li><a href={href('/mentions-legales/')}>Mentions légales</a></li>
+        <li><a href={href('/conditions-de-vente/')}>Conditions de vente</a></li>
+        <li><a href={href('/confidentialite/')}>Confidentialité</a></li>
+      </ul>
+    </div>
+    <p class="small">© {new Date().getFullYear()} Céleste Professional, Tunisie</p>
+  </div>
+</footer>

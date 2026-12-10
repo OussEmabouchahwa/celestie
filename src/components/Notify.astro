@@ -1,0 +1,16 @@
+---
+import t from '../i18n/fr.js';
+const { id, name } = Astro.props;
+---
+<form class="notify" data-notify={id} data-name={name} novalidate>
+  <div class="field">
+    <label for={`notify-${id}`}>{t.notify.label}</label>
+    <div class="notify-row">
+      <input id={`notify-${id}`} name="contact" autocomplete="email" required aria-describedby={`notify-${id}-help`} />
+      <button class="btn btn-ink" type="submit">{t.notify.submit}</button>
+    </div>
+    <p class="small" id={`notify-${id}-help`}>{t.notify.consent}</p>
+  </div>
+  <p class="status" role="status"></p>
+  <a class="btn" data-notify-wa href="https://wa.me/" hidden target="_blank" rel="noopener">WhatsApp</a>
+</form>

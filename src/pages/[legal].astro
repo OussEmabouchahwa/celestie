@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+
+// TODO Nacer : textes juridiques à rédiger (idéalement relus par un juriste) avant la mise en ligne.
+const pages = {
+  'mentions-legales': ['Mentions légales', ['Raison sociale et forme juridique', 'Adresse du siège', 'Matricule fiscal et registre du commerce', 'Responsable de la publication', 'Hébergeur']],
+  'conditions-de-vente': ['Conditions de vente', ['Prix et paiement à la livraison', 'Frais et délais de livraison', 'Retours, échanges et remboursements', 'Réclamations']],
+  'confidentialite': ['Confidentialité', ['Données collectées : nom, téléphone, adresse, e-mail', 'Usage : livraison et annonces demandées', 'Durée de conservation', 'Vos droits et contact (déclaration INPDP)']],
+};
+export const getStaticPaths = () => ['mentions-legales', 'conditions-de-vente', 'confidentialite'].map((legal) => ({ params: { legal } }));
+const [title, points] = pages[Astro.params.legal];
+---
+<Base title={`${title} | Céleste Professional`} description={`${title} de Céleste Professional.`} noindex>
+  <section class="wrap section stack">
+    <h1 style="font-size:var(--step-head)">{title}</h1>
+    <p class="lead">Cette page est en cours de rédaction.</p>
+    <p>Elle précisera :</p>
+    <ul style="list-style:disc;padding-inline-start:1.25rem">{points.map((p) => <li>{p}</li>)}</ul>
+  </section>
+</Base>

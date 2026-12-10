@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { all } from '../data/catalog.js';
+import range from '../assets/hero-gamme.jpg';
+const filters = [['tout', 'Tout'], ['cheveux', 'Cheveux'], ['visage', 'Visage'], ['packs', 'Packs']];
+---
+<Base title="Boutique | Céleste Professional" description="Tous les soins cheveux et visage Céleste Professional, et les packs routine. Paiement à la livraison en Tunisie.">
+  <Image src={range} alt="La gamme Céleste Professional alignée : sérum, spray, shampoing, crème bouclante, gel nettoyant, crème hydratante et crème coiffante" widths={[800, 1200, 2400]} sizes="100vw" loading="eager" fetchpriority="high" style="width:100%;aspect-ratio:2/1;max-height:60svh;object-fit:cover;background:var(--sand)" />
+  <section class="wrap" style="padding-block: 3rem var(--section)">
+    <div data-reveal>
+    <h1>La boutique</h1>
+    <div class="filters" data-filters role="group" aria-label="Filtrer les produits">
+      {filters.map(([value, label], i) => <button type="button" data-filter={value} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    </div>
+    <ul class="grid-products" data-reveal>
+      {all.map((p) => <ProductCard item={p} as="h2" />)}
+    </ul>
+  </section>
+</Base>

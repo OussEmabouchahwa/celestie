@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BuyBox from '../components/BuyBox.astro';
+import Notify from '../components/Notify.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import t from '../i18n/fr.js';
+import faq from '../data/faq.js';
+import { all, find, asset } from '../data/catalog.js';
+import { href, SOCIAL, DELIVERY } from '../config.js';
+import stillLife from '../assets/still-life.png';
+import ricin from '../assets/ricin.png';
+
+const cream = find('creme-bouclante');
+const pack = find('pack-soin-visage');
+const routine = [
+  ['shampoing-curly', 'Laver', 'Le Shampoing Curly nettoie en douceur, hydrate et facilite le démêlage.', 'var(--hair)', '15rem', '17rem'],
+  ['spray-curly', 'Réactiver', 'Le Spray Curly, sans rinçage, réveille la forme naturelle des boucles.', 'var(--sand-2)', '19rem', '24rem'],
+  ['creme-bouclante', 'Définir', 'La Crème Bouclante définit les boucles et les maintient.', 'var(--sand)', '24rem', '32rem'],
+].map(([id, ...rest]) => [find(id), ...rest]);
+const cut = (id) => asset(id === 'creme-bouclante' ? 'products/creme-bouclante_bottle.png' : `products/${id.replace('-visage', '')}_cutout.png`);
+const socials = [['Instagram', SOCIAL.instagram], ['TikTok', SOCIAL.tiktok]].filter(([, url]) => url);
+const moments = [
+  [find('routine-boucles').url, asset('packs/routine-boucles.jpg'), 'La routine boucles Céleste'],
+  [cream.url, stillLife, 'La Crème Bouclante sur une pierre beige'],
+  [pack.url, asset(pack.image), 'Le Pack Soin Visage'],
+  [cream.url, ricin, 'Graines de ricin et serviette en coton'],
+];
+---
+<Base title="Céleste Professional | Crème bouclante à l’huile de ricin, Tunisie" description="Soins cheveux et visage de la marque tunisienne Céleste Professional. Crème Bouclante à l’huile de ricin, 0 % sulfate, parabène, silicone. Paiement à la livraison.">
+  <section class="hero">
+    <div class="stage" aria-hidden="true">
+      <div class="layer l-a" style="--d:-26;--delay:-2s;--r:-2deg"><Image src={cut('gel-nettoyant-visage')} alt="" width={269} loading="eager" /></div>
+      <div class="layer l-b" style="--d:-14;--delay:-4s;--r:2deg"><Image src={cut('spray-curly')} alt="" width={239} loading="eager" /></div>
+      <div class="layer l-main" style="--d:18"><Image src={cut('creme-bouclante')} alt="" width={193} loading="eager" fetchpriority="high" /></div>
+    </div>
+    <div class="hero-copy">
+      <h1>Boucles définies, toute la journée</h1>
+      <p class="lead">La Crème Bouclante Céleste à l’huile de ricin, 200 ml. 0 % sulfate, parabène et silicone.</p>
+      <a class="btn" href="#commander">{t.order}</a>
+      <p class="small"><strong>{t.cod}</strong>, partout en Tunisie.</p>
+    </div>
+    <div class="hero-cards">
+      <a href={pack.url}><Image src={asset(pack.image)} alt="" widths={[384]} sizes="12rem" /><span>{pack.available ? 'Pack Soin Visage' : 'Pack Soin Visage, bientôt'}</span></a>
+      <a href={href('/boutique/')}><Image src={asset(find('routine-boucles').image)} alt="" widths={[384]} sizes="12rem" /><span>Toute la gamme</span></a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="creme">
+    <div class="split split-top">
+      <div class="stick after-text"><Image class="photo photo-tall" src={stillLife} alt="Crème Bouclante Céleste posée sur une pierre beige avec une serviette, des feuilles d’olivier et des graines de ricin" widths={[420]} sizes="(min-width: 52rem) 28rem, 100vw" /></div>
+      <div class="stack" data-reveal>
+        <h2>La crème bouclante</h2>
+        <p class="lead">{cream.description}</p>
+        <h3>La routine en 3 gestes</h3>
+        <ol class="steps">
+          {cream.howTo.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        </ol>
+        <p><a href={cream.url}>Voir la fiche complète</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field-ink" aria-labelledby="zero">
+    <div class="wrap">
+      <h2 id="zero">Ce qu’elle ne contient pas</h2>
+      <ul class="promise" data-reveal>
+        <li><strong><b>0 %</b> sulfate</strong><p>Les sulfates sont les agents moussants de nombreux produits lavants. La formule n’en contient pas.</p></li>
+        <li><strong><b>0 %</b> parabène</strong><p>Les parabènes sont une famille de conservateurs. La formule n’en contient pas.</p></li>
+        <li><strong><b>0 %</b> silicone</strong><p>Les silicones gainent le cheveu d’un film lisse. La formule n’en contient pas.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div class="stack" data-reveal>
+        <h2>L’huile de ricin</h2>
+        <p class="lead">C’est l’ingrédient que l’étiquette met en avant.</p>
+        <p>Une huile végétale épaisse, pressée des graines de ricin. Elle entre dans la formule de la Crème Bouclante, qui définit les boucles et les maintient.</p>
+        <a class="btn" href="#commander">{t.order}</a>
+      </div>
+      <Image class="photo" src={ricin} alt="Graines de ricin sur une pierre beige, à côté d’une serviette en coton" widths={[204]} sizes="(min-width: 52rem) 24rem, 100vw" style="max-width:24rem;aspect-ratio:4/5;justify-self:center" />
+    </div>
+  </section>
+
+  <section class="section field-sand" id="commander">
+    <div class="wrap split split-top">
+      <div class="stack" data-reveal>
+        <h2>Commander</h2>
+        <p class="lead">Choisissez la quantité, envoyez. Vous payez quand le colis arrive.</p>
+        <p>{DELIVERY.delay ? `Livraison : ${DELIVERY.delay}.` : 'Nous confirmons le délai et les frais de livraison avec vous avant l’envoi.'}</p>
+        <Image src={asset(cream.image)} alt="Flacon de Crème Bouclante Céleste, 200 ml" widths={[400, 800]} sizes="28rem" class="wide-only" style="max-width:28rem" />
+      </div>
+      <div>
+        <h3 style="margin-block-end:0.75rem">{cream.name}, {cream.volume}</h3>
+        <BuyBox item={cream} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>La routine boucles</h2>
+    <ul class="tiles" data-reveal>
+      {routine.map(([item, title, text, color, hs, hl]) => (
+        <li>
+          <div class="tile" style={`background:${color};--h-s:${hs};--h-l:${hl}`}><Image src={cut(item.id)} alt={item.name} width={item.id === 'creme-bouclante' ? 193 : 239} /></div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p class="small"><a href={item.url}>{item.available ? 'Disponible' : t.soon}</a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section field-sand" id="pack-visage">
+    <div class="wrap split">
+      <Image class="photo" src={asset(pack.image)} alt="Pack Soin Visage Céleste : Gel Nettoyant et Crème Hydratante" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 45vw, 100vw" />
+      <div class="stack" data-reveal>
+        <h2>Pack Soin Visage</h2>
+        <p class="lead">{pack.pitch}</p>
+        <p>{!pack.available && <><strong>{t.soon}</strong>, {pack.launch}. </>}Pour peau mixte à grasse.</p>
+        {pack.available ? <BuyBox item={pack} /> : <Notify id={pack.id} name={pack.name} />}
+        <p><a href={pack.url}>Voir le contenu du pack</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Cheveux et visage</h2>
+    <div class="lines" data-reveal>
+      <a class="line-card" href={href('/boutique/?cat=cheveux')} style="background:var(--hair)">
+        <div class="row">
+          {['serum-lissant', 'spray-curly', 'shampoing-curly', 'creme-bouclante'].map((id, i) => <Image src={cut(id)} alt="" width={190} style={`--s:${['66%', '92%', '80%', '100%'][i]}`} />)}
+        </div>
+        <div><h3>Cheveux</h3><p>Shampoing, spray, crèmes et sérum.</p></div>
+      </a>
+      <a class="line-card" href={href('/boutique/?cat=visage')} style="background:var(--face)">
+        <div class="row">
+          <Image src={cut('gel-nettoyant-visage')} alt="" width={220} />
+          <Image src={cut('creme-hydratante-visage')} alt="" width={260} style="--s:80%" />
+        </div>
+        <div><h3>Visage</h3><p>Nettoyer puis hydrater.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-block-start:0">
+    <h2>La gamme</h2>
+    <ul class="grid-products" data-reveal>
+      {all.filter((p) => p.kind === 'product').slice(0, 6).map((p) => <ProductCard item={p} />)}
+    </ul>
+    <p style="margin-block-start:2.5rem"><a class="btn btn-ink" href={href('/boutique/')}>Voir toute la boutique</a></p>
+  </section>
+
+  <Testimonials />
+
+  <section class="section field-sand" aria-labelledby="suivre">
+    <div class="wrap">
+      <h2 id="suivre">Suivez Céleste</h2>
+      {socials.length > 0
+        ? <p class="actions" style="margin-block-start:1.5rem">{socials.map(([n, url]) => <a class="btn btn-ink" href={url} target="_blank" rel="noopener">{n}</a>)}</p>
+        : <p class="lead" style="margin-block-start:1rem">Nos comptes Instagram et TikTok arrivent ici très bientôt.</p>}
+      <ul class="mosaic" data-reveal>
+        {moments.map(([href, img, alt]) => <li><a href={href}><Image src={img} alt={alt} widths={[Math.min(img.width, 320), Math.min(img.width, 640)]} sizes="(min-width: 52rem) 24vw, 47vw" /></a></li>)}
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="section wrap" id="questions">
+    <h2>Questions fréquentes</h2>
+    <div class="faq" data-reveal>
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{q}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

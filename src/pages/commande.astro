@@ -1,0 +1,85 @@
+---
+import { href } from '../config.js';
+import Base from '../layouts/Base.astro';
+import t from '../i18n/fr.js';
+import { GOVERNORATES } from '../data/catalog.js';
+const fields = [
+  ['name', t.cart.name, { autocomplete: 'name' }],
+  ['phone', t.cart.phone, { type: 'tel', autocomplete: 'tel', inputmode: 'tel' }],
+];
+---
+<Base title="Votre commande | Céleste Professional" description="Finalisez votre commande Céleste. Paiement à la livraison." noindex>
+  <section class="wrap" style="padding-block: 2.5rem var(--section)">
+    <h1 style="font-size:var(--step-head)">{t.cart.title}</h1>
+    <noscript><p class="lead" style="margin-block-start:1rem">Activez JavaScript pour commander en ligne.</p></noscript>
+
+    <div data-empty hidden class="stack" style="margin-block-start:1.5rem">
+      <p class="lead">{t.cart.empty}</p>
+      <a class="btn" href={href('/boutique/')}>{t.cart.toShop}</a>
+    </div>
+
+    <div data-checkout hidden class="split split-top" style="margin-block-start:2rem">
+      <div class="stack">
+        <ul data-lines style="list-style:none;padding:0"></ul>
+        <p>{t.cart.deliveryFee} : <span data-fee></span></p>
+        <p class="price">{t.cart.total} : <span data-total></span></p>
+        <p class="field-sand" style="padding:1rem 1.25rem"><strong>{t.cod}.</strong> Vous réglez en recevant le colis.</p>
+      </div>
+
+      <form class="stack on-cream" novalidate aria-labelledby="coords">
+        <h2 id="coords" class="lead">{t.cart.form}</h2>
+        {fields.map(([name, label, attrs]) => (
+          <div class="field">
+            <label for={name}>{label}</label>
+            <input id={name} name={name} required aria-describedby={`err-${name}`} {...attrs} />
+            <p class="err" id={`err-${name}`}></p>
+          </div>
+        ))}
+        <div class="field">
+          <label for="governorate">{t.cart.governorate}</label>
+          <select id="governorate" name="governorate" required autocomplete="address-level1" aria-describedby="err-governorate">
+            <option value="">{t.cart.choose}</option>
+            {GOVERNORATES.map((g) => <option>{g}</option>)}
+          </select>
+          <p class="err" id="err-governorate"></p>
+        </div>
+        <div class="field">
+          <label for="city">{t.cart.city}</label>
+          <input id="city" name="city" required autocomplete="address-level2" aria-describedby="err-city" />
+          <p class="err" id="err-city"></p>
+        </div>
+        <div class="field">
+          <label for="address">{t.cart.address}</label>
+          <input id="address" name="address" required autocomplete="street-address" aria-describedby="err-address" />
+          <p class="err" id="err-address"></p>
+        </div>
+        <div class="field">
+          <label for="note">{t.cart.note}</label>
+          <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-ink">{t.cart.submit}</button>
+          <button type="button" class="btn" data-wa-send>{t.waSend}</button>
+        </div>
+        <p class="status" role="status"></p>
+        <p class="small muted">{t.cart.privacy}</p>
+      </form>
+    </div>
+
+    <template data-row>
+      <li class="cart-line">
+        <img alt="" width="72" height="72" />
+        <div>
+          <p><strong data-name></strong></p>
+          <p class="small" data-unit></p>
+          <span class="stepper">
+            <button type="button" data-step="-1" aria-label={t.less}>−</button>
+            <output></output>
+            <button type="button" data-step="1" aria-label={t.more}>+</button>
+          </span>
+          <button type="button" class="link-btn small" data-remove>{t.remove}</button>
+        </div>
+      </li>
+    </template>
+  </section>
+</Base>
